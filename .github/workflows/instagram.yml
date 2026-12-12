@@ -1,0 +1,44 @@
+name: Оновити фото з Instagram
+
+on:
+  schedule:
+    - cron: '0 5 * * *'   # щодня о 05:00 UTC
+  workflow_dispatch: {}    # кнопка «Run workflow» для ручного запуску
+
+permissions:
+  contents: write
+
+concurrency: instagram-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      HAS_PAT: ${{ secrets.GH_PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Завантажити пости
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_REFRESH: '1'
+          IG_NEW_TOKEN_FILE: ${{ runner.temp }}/ig_token
+        run: python3 scripts/fetch_instagram.py
+
+      # Токен Instagram діє 60 днів. Якщо додано секрет GH_PAT (fine-grained токен
+      # з правом "Secrets: write" на цей репозиторій), оновлений токен зберігається сам.
+      - name: Зберегти оновлений токен
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        if: env.HAS_PAT == 'true'
+        run: |
+          f="${{ runner.temp }}/ig_token"
+          if [ -s "$f" ]; then gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < "$f"; rm -f "$f"; fi
+
+      - name: Закомітити зміни
+        run: |
+          git add -A data img
+          if git diff --cached --quiet; then echo "Нових фото немає"; exit 0; fi
+          git -c user.name="instagram-bot" -c user.email="actions@users.noreply.github.com" \
+            commit -m "Оновлено фото з Instagram"
+          git push

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Варіанти нового дизайну</title>
+<style>
+  body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: #ececea; color: #222; }
+  h1 { font-weight: 600; text-align: center; margin: 48px 0 8px; }
+  p.sub { text-align: center; color: #777; margin: 0 0 40px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; width: min(1400px, 100% - 48px); margin: 0 auto 64px; }
+  a.v { display: block; background: #fff; border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: 0 20px 40px -28px rgba(0,0,0,.4); transition: transform .25s; }
+  a.v:hover { transform: translateY(-4px); }
+  .frame { height: 300px; overflow: hidden; position: relative; pointer-events: none; }
+  .frame iframe { width: 1440px; height: 1000px; border: 0; transform: scale(.3); transform-origin: 0 0; position: absolute; }
+  .info { padding: 20px 24px 24px; }
+  .info b { font-size: 20px; } .info span { color: #777; font-size: 14px; display: block; margin-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Новий дизайн — 3 варіанти</h1>
+<p class="sub">Натисніть на картку, щоб відкрити повну сторінку</p>
+<div class="list">
+  <a class="v" href="v1-svitlo.html"><div class="frame"><iframe src="v1-svitlo.html" tabindex="-1"></iframe></div>
+    <div class="info"><b>1. «Світло» — editorial</b><span>Кремовий фон, класичний шрифт із засічками, асиметричний героїчний блок, мозаїчна галерея з фільтрами, картки пакетів.</span></div></a>
+  <a class="v" href="v2-plivka.html"><div class="frame"><iframe src="v2-plivka.html" tabindex="-1"></iframe></div>
+    <div class="info"><b>2. «Плівка» — кінематографічний</b><span>Темна тема з золотим акцентом, триптих фото на весь екран, горизонтальні стрічки по категоріях, ціни як таблиця.</span></div></a>
+  <a class="v" href="v3-nizhnist.html"><div class="frame"><iframe src="v3-nizhnist.html" tabindex="-1"></iframe></div>
+    <div class="info"><b>3. «Ніжність» — пастельний</b><span>Пудрові та шавлієві тони, фото в арках, рукописні акценти, категорії-картки, кроки роботи, форма з кнопками-вибором.</span></div></a>
+</div>
+</body>
+</html>

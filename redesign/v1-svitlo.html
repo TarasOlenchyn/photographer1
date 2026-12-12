@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наталія Оленчук — сімейний та весільний фотограф</title>
+<link rel="icon" href="../img/logos/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1ea; --paper: #fbf8f3; --ink: #2b2622; --muted: #85796d;
+    --line: #e2d8cc; --accent: #a8735a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Manrope', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+  .eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  h2 { font: 400 clamp(40px, 5vw, 64px)/1.05 var(--serif); letter-spacing: -.01em; }
+  h2 em { color: var(--accent); }
+
+  /* Header */
+  header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s; }
+  header.solid { background: rgba(246,241,234,.92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { font: 500 22px/1 var(--serif); letter-spacing: .02em; }
+  .brand small { display: block; font: 500 10px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .nav ul { display: flex; gap: 36px; list-style: none; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .nav ul a { position: relative; }
+  .nav ul a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -6px; height: 1px; background: var(--accent); transition: right .3s; }
+  .nav ul a:hover::after { right: 0; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; font: 600 13px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; transition: .25s; }
+  .btn:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .nav .btn { padding: 12px 20px; }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 64px; padding-top: 96px; padding-bottom: 48px; }
+  .hero h1 { font: 400 clamp(56px, 8.4vw, 124px)/.92 var(--serif); letter-spacing: -.02em; margin: 28px 0 32px; }
+  .hero h1 em { display: block; padding-left: 1.1em; color: var(--accent); }
+  .hero p { max-width: 440px; color: var(--muted); font-size: 17px; margin-bottom: 40px; }
+  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-photo { position: relative; justify-self: end; width: min(100%, 420px); }
+  .hero-photo::before { content: ''; position: absolute; inset: 28px -28px -28px 28px; border: 1px solid var(--accent); }
+  .hero-photo img { position: relative; aspect-ratio: 2/3; width: 100%; object-fit: cover; object-position: 50.4% 20%; }
+  .hero-photo span { position: absolute; left: -48px; bottom: 56px; background: var(--paper); padding: 18px 22px; font: italic 400 20px/1.3 var(--serif); box-shadow: 0 20px 40px -20px rgba(60,40,20,.25); }
+
+  /* Marquee */
+  .strip { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; }
+  .strip div { display: flex; gap: 48px; width: max-content; animation: run 38s linear infinite; font: italic 400 30px/1 var(--serif); color: var(--muted); }
+  .strip i { font-style: normal; color: var(--accent); }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  section { padding: 128px 0; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 5fr 6fr; gap: 96px; align-items: center; }
+  .about-imgs { position: relative; }
+  .about-imgs img:first-child { aspect-ratio: 3/4; object-fit: cover; width: 78%; }
+  .about-imgs img:last-child { position: absolute; right: 0; bottom: -64px; width: 46%; aspect-ratio: 1; object-fit: cover; border: 10px solid var(--bg); }
+  .about h2 { margin: 20px 0 28px; }
+  .about p { color: #574e46; margin-bottom: 18px; max-width: 560px; }
+  .about blockquote { margin-top: 36px; padding-left: 28px; border-left: 1px solid var(--accent); font: italic 400 26px/1.35 var(--serif); max-width: 520px; }
+
+  /* Portfolio */
+  .portfolio { background: var(--paper); }
+  .ph { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 56px; }
+  .ph h2 { margin-top: 18px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--line); background: none; padding: 10px 18px; font: 500 13px/1 var(--sans); letter-spacing: .04em; color: var(--muted); cursor: pointer; transition: .2s; }
+  .tabs button:hover { color: var(--ink); border-color: var(--ink); }
+  .tabs button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .masonry { columns: 3 300px; column-gap: 18px; }
+  .masonry a { display: block; margin-bottom: 18px; overflow: hidden; break-inside: avoid; position: relative; cursor: zoom-in; background: var(--line); }
+  .masonry img { width: 100%; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s; }
+  .masonry a:hover img { transform: scale(1.04); }
+  .masonry a::after { content: attr(data-cat); position: absolute; left: 16px; bottom: 14px; color: #fff; font: italic 400 20px/1 var(--serif); opacity: 0; transform: translateY(8px); transition: .35s; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+  .masonry a:hover::after { opacity: 1; transform: none; }
+
+  /* Pricing */
+  .pricing .head { text-align: center; max-width: 620px; margin: 0 auto 64px; }
+  .pricing .head h2 { margin: 18px 0 16px; }
+  .pricing .head p { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { border: 1px solid var(--line); padding: 44px 36px; background: var(--paper); display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(60,40,20,.25); }
+  .card.feat { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .card .t { font: 500 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .card .p { font: 400 76px/1 var(--serif); margin: 26px 0 6px; }
+  .card .p sup { font-size: 24px; vertical-align: top; margin-left: 4px; }
+  .card .h { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  .card.feat .h { color: #b9ab9c; }
+  .card ul { list-style: none; border-top: 1px solid var(--line); margin-bottom: 36px; flex: 1; }
+  .card.feat ul { border-color: #4a423c; }
+  .card li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .card.feat li { border-color: #4a423c; }
+  .card.feat .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .card.feat .btn:hover { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+  .badge { align-self: flex-start; font: 600 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; background: var(--accent); color: #fff; padding: 7px 10px; margin-bottom: 22px; }
+
+  /* Gear */
+  .gear { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center; padding-top: 0; }
+  .gear h2 { margin: 18px 0 20px; }
+  .gear p { color: var(--muted); }
+  .video { position: relative; aspect-ratio: 16/9; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Contact */
+  .contact { background: var(--ink); color: var(--paper); }
+  .contact .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 96px; }
+  .contact h2 em { color: #d6a98f; }
+  .contact .lead { color: #b9ab9c; margin: 24px 0 40px; max-width: 420px; }
+  .contact .links a { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid #4a423c; font: 400 24px/1 var(--serif); transition: color .2s, padding .3s; }
+  .contact .links a:hover { color: #d6a98f; padding-left: 10px; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+  form .full { grid-column: 1 / -1; }
+  label { display: block; font: 600 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #b9ab9c; }
+  input, select, textarea { width: 100%; margin-top: 12px; background: transparent; border: 0; border-bottom: 1px solid #5b524b; color: var(--paper); font: 400 17px/1.5 var(--sans); padding: 8px 0 12px; outline: none; transition: border-color .2s; border-radius: 0; }
+  select option { color: var(--ink); }
+  textarea { resize: vertical; min-height: 90px; }
+  input:focus, select:focus, textarea:focus { border-color: #d6a98f; }
+  .contact .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); justify-self: start; }
+  .contact .btn:hover { background: #d6a98f; border-color: #d6a98f; }
+
+  footer { background: var(--ink); color: #85796d; border-top: 1px solid #3a3430; padding: 28px 0; font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* Reveal */
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(246,241,234,.97); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .lb.open { opacity: 1; pointer-events: auto; }
+  .lb figure { max-width: 88vw; max-height: 88vh; text-align: center; }
+  .lb img { max-width: 88vw; max-height: 80vh; margin: auto; box-shadow: 0 30px 80px -30px rgba(0,0,0,.35); }
+  .lb figcaption { margin-top: 18px; font: italic 400 18px/1 var(--serif); color: var(--muted); }
+  .lb button { position: absolute; background: none; border: 0; font: 300 48px/1 var(--serif); color: var(--ink); cursor: pointer; padding: 16px; }
+  .lb-x { top: 12px; right: 20px; } .lb-prev { left: 12px; } .lb-next { right: 12px; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .hero, .about, .gear, .contact .grid { grid-template-columns: 1fr; gap: 56px; }
+    .hero { padding-top: 120px; }
+    .hero-photo { justify-self: center; }
+    .hero-photo span { left: -12px; }
+    .about-imgs { margin-bottom: 64px; }
+    .cards { grid-template-columns: 1fr; }
+    section { padding: 88px 0; }
+    form { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand">Наталія Оленчук<small>Фотограф</small></a>
+    <ul>
+      <li><a href="#about">Про мене</a></li>
+      <li><a href="#portfolio">Портфоліо</a></li>
+      <li><a href="#pricing">Ціни</a></li>
+      <li><a href="#contact">Контакти</a></li>
+    </ul>
+    <a href="#contact" class="btn">Забронювати</a>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="rv">
+    <span class="eyebrow">Весільна та сімейна фотографія</span>
+    <h1>Наталія <em>Оленчук</em></h1>
+    <p>Знімаю весілля, love story, сім’ї та майбутніх мам — щирі моменти й тепло між людьми, які хочеться переглядати роками.</p>
+    <div class="ctas">
+      <a href="#portfolio" class="btn">Дивитись роботи</a>
+      <a href="#contact" class="btn ghost">Замовити зйомку</a>
+    </div>
+  </div>
+  <div class="hero-photo rv">
+    <img src="../img/photos/Natali.jpg" alt="Фотограф Наталія Оленчук з камерою">
+    <span>«Фотографія — це про людей»</span>
+  </div>
+</div>
+
+<div class="strip" aria-hidden="true"><div id="marq"></div></div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-imgs rv">
+      <img src="../img/origin/wedding6.jpg" alt="" loading="lazy">
+      <img src="../img/origin/family2min.jpg" alt="" loading="lazy">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Про мене</span>
+      <h2>Привіт! Я <em>Наталія</em></h2>
+      <p>Головні жанри, в яких я працюю, — сімейна і весільна фотозйомка. Інколи мені здається, що не було ніякого усвідомленого вибору — все сталось само собою.</p>
+      <p>За освітою я соціальний працівник, і цікавість до відносин між людьми — спадок від першої професії. Люблю фотографувати love story, весілля, сім’ї в очікуванні дітей та дітей будь-якого віку.</p>
+      <blockquote>Фотографія для мене — це спосіб проникнути в глибину відносин між людьми і з самим собою.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="portfolio">
+  <div class="wrap">
+    <div class="ph rv">
+      <div><span class="eyebrow">Портфоліо</span><h2>Мої <em>роботи</em></h2></div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="masonry" id="grid"></div>
+    <div style="text-align:center;margin-top:48px"><a href="https://www.instagram.com/natali_olenchuk/" target="_blank" rel="noopener" class="btn ghost">Більше робіт в Instagram ↗</a></div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Весільні пакети</span>
+      <h2>Скільки <em>коштує</em> зйомка?</h2>
+      <p>Обирайте формат, який підходить саме вашому дню. Сімейні, студійні та індивідуальні фотосесії — за запитом.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap gear">
+    <div class="rv">
+      <span class="eyebrow">Техніка</span>
+      <h2>Чим я <em>знімаю</em></h2>
+      <p>Коротке відео про камеру, об’єктиви та світло, з якими я працюю на зйомках.</p>
+    </div>
+    <div class="video rv"><iframe src="https://www.youtube.com/embed/i9Z3lMuOB10" title="Яку техніку я використовую" loading="lazy" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap grid">
+    <div class="rv">
+      <span class="eyebrow" style="color:#d6a98f">Контакти</span>
+      <h2>Розкажіть про <em>вашу історію</em></h2>
+      <p class="lead">Заповніть форму — я відповім протягом одного робочого дня та допоможу обрати формат зйомки.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/natali_olenchuk/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+        <a href="https://www.facebook.com/natalya.olenchuk.3" target="_blank" rel="noopener">Facebook <span>↗</span></a>
+        <a href="mailto:natalyaolenchyn@gmail.com">E-mail <span>↗</span></a>
+      </div>
+    </div>
+    <form class="rv" method="POST" action="https://formspree.io/taras.o.mail@gmail.com" target="_blank">
+      <label>Ім’я<input name="Ім'я" required></label>
+      <label>Телефон<input type="tel" name="Номер телефону" required></label>
+      <label class="full">E-mail<input type="email" name="e-mail" required></label>
+      <label class="full">Тип зйомки
+        <select name="Тип фотосесії" id="kind"></select>
+      </label>
+      <label class="full">Побажання<textarea name="Коментар чи побажання"></textarea></label>
+      <button class="btn" type="submit">Надіслати заявку</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© Наталія Оленчук, фотограф</span><a href="#top">Нагору ↑</a></div>
+</footer>
+
+<script src="assets/gallery.js"></script>
+<script>
+  PG.ready.then(({ CATS, PHOTOS, PACKAGES, open, reveal }) => {
+
+  document.getElementById('marq').innerHTML =
+    Array(2).fill(CATS.map(c => `<span>${c.name}</span><i>✦</i>`).join('') + '<span>Студійні зйомки</span><i>✦</i>').join('');
+
+  const tabs = document.getElementById('tabs'), grid = document.getElementById('grid');
+  let current = [];
+  function render(cat) {
+    current = cat === 'all' ? PHOTOS : PHOTOS.filter(p => p.cat === cat);
+    grid.innerHTML = current.map((p, i) =>
+      `<a href="${p.full}" data-i="${i}" data-cat="${p.catName}"><img src="${p.full}" alt="${p.catName}" loading="lazy" style="aspect-ratio:${p.tall ? '2/3' : '3/2'}"></a>`).join('');
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c === cat));
+  }
+  tabs.innerHTML = `<button data-c="all">Усі</button>` + CATS.map(c => `<button data-c="${c.id}">${c.name}</button>`).join('');
+  tabs.onclick = e => e.target.dataset.c && render(e.target.dataset.c);
+  grid.onclick = e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); open(current, +a.dataset.i); } };
+  render('all');
+
+  document.getElementById('cards').innerHTML = PACKAGES.map(p => `
+    <div class="card rv ${p.featured ? 'feat' : ''}">
+      ${p.featured ? '<span class="badge">Найпопулярніший</span>' : ''}
+      <span class="t">${p.name}</span>
+      <div class="p">${p.price}<sup>у.о.</sup></div>
+      <div class="h">${p.hours} годин вашого дня</div>
+      <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <a href="#contact" class="btn ${p.featured ? '' : 'ghost'}" data-pkg="${p.name}">Обрати</a>
+    </div>`).join('');
+
+  const kind = document.getElementById('kind');
+  kind.innerHTML = PACKAGES.map(p => `<option>Весілля — ${p.name} (${p.price} у.о.)</option>`).join('') +
+    ['Love Story', 'Сімейна фотосесія', 'В очікуванні дива', 'Зйомка у фотостудії', 'Індивідуальна фотосесія', 'Інше'].map(o => `<option>${o}</option>`).join('');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pkg]');
+    if (b) [...kind.options].forEach(o => o.selected = o.text.includes(b.dataset.pkg));
+  });
+
+  const hdr = document.querySelector('header');
+  addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 40), { passive: true });
+  reveal('.rv');
+  });
+</script>
+</body>
+</html>
